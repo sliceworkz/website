@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4038M686Q"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-T4038M686Q');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -140,10 +131,8 @@
       </div>
       <h3 class="mt-8">Book an online meeting</h3>
       <p class="mt-2">Schedule a personal call to discuss your case, project plans, RFP, or any question you may have. No obligations, just a straightforward conversation.</p>
-      <!-- Start of Meetings Embed Script -->
-      <div class="mt-4 meetings-iframe-container" data-src="https://meetings.hubspot.com/gunther-vanroey/call-with-sliceworkz?embed=true"></div>
-      <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
-      <!-- End of Meetings Embed Script -->
+      <div id="crm-meeting-scheduler" class="mt-4 crm-meeting-target"></div>
+      <script src="https://ca-xti-crm.livelyforest-3d928890.northeurope.azurecontainerapps.io/embed/v1/meetings.js" data-website-id="20aa068f-3ce2-4cd8-aa7f-07b9e7178522" data-contact-email="info@sliceworkz.com" data-meeting-type="call-with-sliceworkz" data-theme="light" data-language="en" defer></script>
     </div>
   </section>
 
@@ -208,10 +197,12 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; XTi &ndash; Xtreme Integrations NV &middot; VAT BE 474.267.543</span>
+        <span><a href="privacy-policy.html">Privacy policy</a> &middot; <button type="button" class="link-button" data-cookie-settings>Cookie settings</button></span>
         <span>Sliceworkz &ndash; Reinventing Software Development</span>
       </div>
     </div>
   </footer>
 
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

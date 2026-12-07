@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4038M686Q"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-T4038M686Q');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -397,10 +388,8 @@
         <a href="#scheduler" class="btn btn-primary">Book a modeling session</a>
         <a href="about.html#contact" class="btn btn-outline">Contact us</a>
       </div>
-      <!-- Start of Meetings Embed Script -->
-      <div id="scheduler" class="mt-6 meetings-iframe-container" data-src="https://meetings.hubspot.com/gunther-vanroey/call-with-sliceworkz?embed=true"></div>
-      <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
-      <!-- End of Meetings Embed Script -->
+      <div id="scheduler" class="mt-6 crm-meeting-target"></div>
+      <script src="https://ca-xti-crm.livelyforest-3d928890.northeurope.azurecontainerapps.io/embed/v1/meetings.js" data-website-id="20aa068f-3ce2-4cd8-aa7f-07b9e7178522" data-contact-email="info@sliceworkz.com" data-meeting-type="call-with-sliceworkz" data-target="#scheduler" data-theme="light" data-language="en" defer></script>
       <p class="contact-line mt-4 text-center"><a href="tel:+3238719960">+32 3 871 99 60</a> &middot; <a href="mailto:info@sliceworkz.com">info@sliceworkz.com</a></p>
     </div>
   </section>
@@ -455,10 +444,12 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; XTi &ndash; Xtreme Integrations NV &middot; VAT BE 474.267.543</span>
+        <span><a href="privacy-policy.html">Privacy policy</a> &middot; <button type="button" class="link-button" data-cookie-settings>Cookie settings</button></span>
         <span>Sliceworkz &ndash; Reinventing Software Development</span>
       </div>
     </div>
   </footer>
 
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

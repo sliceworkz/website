@@ -647,6 +647,32 @@ footer ul li a:hover { color: var(--white); }
   align-items: center;
   font-size: 0.8125rem;
   color: rgba(255,255,255,0.4);
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+.footer-bottom a { color: rgba(255,255,255,0.6); }
+.footer-bottom a:hover { color: var(--white); }
+
+/* a button that looks like the links beside it (the footer's "Cookie settings") */
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: rgba(255,255,255,0.6); cursor: pointer; }
+.link-button:hover { color: var(--white); }
+
+/* ---- CONSENT BANNER (js/analytics.js) ---- */
+.consent-banner {
+  position: fixed; z-index: 1000; left: 1.5rem; right: 1.5rem; bottom: 1.5rem;
+  max-width: 760px; margin: 0 auto; padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  background: var(--dark); color: var(--white); border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+.consent-banner[hidden] { display: none; }
+.consent-banner p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: rgba(255,255,255,0.8); }
+.consent-banner a { color: var(--white); text-decoration: underline; }
+.consent-banner .consent-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+.consent-banner .btn { padding: 0.625rem 1.25rem; }
+@media (max-width: 767px) {
+  .consent-banner { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; flex-direction: column; align-items: stretch; gap: 1rem; }
+  .consent-banner .consent-actions .btn { flex: 1; justify-content: center; }
 }
 
 /* ---- SPACING UTILITIES ---- */
@@ -1219,4 +1245,178 @@ footer ul li a:hover { color: var(--white); }
   .model-flow { grid-template-columns: 1fr; gap: 0.5rem; }
   .model-flow-arrow { justify-self: center; transform: rotate(90deg); }
   .model-flow > li[aria-hidden] { justify-content: center; }
+}
+
+/* ---- CONTACT FORM (CRM) ----
+   Rendered by the XTi CRM's /embed/v1/contact-form.js into .crm-form-target (#crm-contact-form on about.html);
+   the CRM brings no CSS. .crm-form.light: bordered inputs and an orange button, as .btn-primary. */
+.crm-form-target { max-width: 560px; }
+.crm-form, .crm-form-success { font-size: 1rem; line-height: 1.5; color: var(--dark); }
+.crm-form-row { display: flex; gap: 0.75rem; }
+.crm-form-row .crm-form-field { flex: 1; min-width: 0; }
+.crm-form-field { margin-bottom: 1rem; }
+.crm-form input, .crm-form select, .crm-form textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font: 1rem var(--font);
+  color: var(--dark);
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.crm-form input:hover, .crm-form select:hover, .crm-form textarea:hover { border-color: var(--gray-400); }
+.crm-form select {
+  padding-right: 2.25rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M0 0h10L5 5z' fill='%231e1e1e'/%3E%3C/svg%3E") right 1rem center no-repeat;
+}
+.crm-form select:disabled { opacity: .6; }
+.crm-form textarea { height: 9rem; min-height: 7rem; resize: vertical; }
+.crm-form ::placeholder { color: var(--gray-600); opacity: 1; }
+.crm-form input:focus-visible, .crm-form select:focus-visible, .crm-form textarea:focus-visible { outline: 3px solid var(--blue-light); border-color: var(--blue); }
+.crm-form [aria-invalid="true"] { border-color: #DC2626; }
+.crm-form-error, .crm-form-status { margin: .25rem 0 0; font-size: .875rem; color: #B91C1C; }
+.crm-form-status { margin: 0 0 1rem; font-size: 1rem; }
+.crm-form-status a { color: inherit; text-decoration: underline; }
+.crm-form-error[hidden], .crm-form-status[hidden], .crm-form-success[hidden] { display: none; }
+/* the labels are for screen readers: the placeholders show them */
+.crm-form .visually-hidden, .crm-meeting .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Honeypot: off-screen instead of display:none, so bots that skip hidden fields still fill it in */
+.crm-form-website { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.crm-form-actions { margin-top: 1.5rem; }
+.crm-form button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.875rem 1.75rem;
+  font: 700 1rem var(--font);
+  color: var(--white);
+  background: var(--orange);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.crm-form button:hover:not(:disabled) { background: #d9561d; transform: translateY(-1px); }
+.crm-form button:disabled { cursor: default; opacity: .7; }
+.crm-form button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.crm-form-success { padding: 1.5rem; border-radius: 16px; background: var(--green-light); font-weight: 600; }
+.crm-form-success:focus { outline: 0; }
+.crm-form-success p { margin: 0; color: var(--dark); }
+.crm-form-privacy { margin-top: 1rem; font-size: .875rem; }
+@media (max-width: 480px) {
+  .crm-form-row { display: block; }
+}
+
+/* ---- MEETING SCHEDULER (CRM) ----
+   Rendered by the XTi CRM's /embed/v1/meetings.js into its target (#scheduler on index.html, #crm-meeting-scheduler on
+   about.html; the month view's own rules follow these) and by /embed/v1/manage-booking.js on meeting.html: a week of slots (arrows, a button per day, the times
+   of the chosen day), then the booking form, which is a .crm-form. Only the light theme is used. */
+.crm-meeting-target { max-width: 640px; }
+.crm-meeting { font-size: 1rem; line-height: 1.5; color: var(--dark); }
+.crm-meeting [hidden] { display: none !important; }
+.crm-meeting p { font-size: 1rem; color: var(--dark); }
+.crm-meeting-meta { margin: 0 0 1rem; font-weight: 700; }
+.crm-meeting-week { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+.crm-meeting-week-label { margin: 0; text-align: center; font-weight: 700; }
+.crm-meeting-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 1.25rem; }
+.crm-meeting-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 8px; }
+.crm-meeting-zone, .crm-meeting-privacy { margin: 1rem 0 0; font-size: .875rem; }
+.crm-meeting .crm-meeting-zone, .crm-meeting .crm-meeting-privacy { font-size: .875rem; color: var(--gray-600); }
+.crm-meeting-note, .crm-meeting-message { margin: 1rem 0 0; }
+.crm-meeting-message:focus { outline: 0; }
+.crm-meeting-note a, .crm-meeting-message a, .crm-meeting-privacy a { color: inherit; text-decoration: underline; }
+.crm-meeting button { font-family: var(--font); cursor: pointer; -webkit-appearance: none; appearance: none; transition: all 0.2s; }
+.crm-meeting button:disabled { cursor: default; }
+.crm-meeting button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.crm-meeting-arrow { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; line-height: 1; color: var(--dark); background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; }
+.crm-meeting-arrow:hover:not(:disabled) { border-color: var(--dark); }
+.crm-meeting-arrow:disabled { opacity: .3; }
+.crm-meeting-day, .crm-meeting-time { color: var(--dark); background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; }
+.crm-meeting-day { display: flex; flex-direction: column; align-items: center; padding: .5rem 0; font-size: 1rem; line-height: 1.2; }
+.crm-meeting-weekday { text-transform: capitalize; font-size: .8125rem; color: var(--gray-600); }
+.crm-meeting-date { font-weight: 800; font-size: 1.25rem; }
+.crm-meeting-day:disabled { color: var(--gray-400); background: var(--gray-50); border-color: var(--gray-100); text-decoration: line-through; }
+.crm-meeting-day:disabled .crm-meeting-weekday { color: inherit; }
+.crm-meeting-time { padding: .6rem 0; font-size: 1rem; font-weight: 700; }
+.crm-meeting-day:hover:not(:disabled), .crm-meeting-time:hover { border-color: var(--orange); color: var(--orange); }
+.crm-meeting-day[aria-pressed="true"], .crm-meeting-day[aria-pressed="true"]:hover { color: var(--white); background: var(--orange); border-color: var(--orange); }
+.crm-meeting-day[aria-pressed="true"] .crm-meeting-weekday { color: rgba(255,255,255,0.85); }
+.crm-meeting-chosen { margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: var(--orange-light); }
+.crm-meeting-chosen-title { margin: 0 0 .25rem; font-weight: 700; }
+.crm-meeting .crm-meeting-link { padding: .25rem 0; font-size: .9375rem; font-weight: 600; background: transparent; border: 0; color: var(--orange); text-decoration: underline; }
+.crm-meeting .crm-form textarea { height: 7rem; min-height: 6rem; }
+.crm-meeting-done { padding: 1.5rem; border-radius: 16px; background: var(--green-light); }
+.crm-meeting-done-title { font-weight: 700; margin-bottom: 1rem !important; }
+.crm-meeting-done p + p { margin-top: 1rem; }
+/* the manage page */
+.crm-meeting-hello { margin: 0 0 1rem; }
+.crm-meeting-summary { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin: 0; }
+.crm-meeting-summary dt { font-weight: 700; }
+.crm-meeting-summary dd { margin: 0; }
+.crm-meeting-join { margin: 1.25rem 0 0; }
+.crm-meeting-join a { color: var(--orange); font-weight: 700; text-decoration: underline; }
+.crm-meeting-message { font-weight: 700; }
+.crm-meeting-manage .crm-meeting-message { margin: 0 0 1.5rem; }
+.crm-meeting-manage .crm-meeting-message:empty { display: none; }
+.crm-meeting-panel { margin-top: 2rem; }
+.crm-meeting-intro { margin: 0 0 1.25rem; font-weight: 700; }
+.crm-meeting-intro:focus { outline: 0; }
+.crm-meeting-actions, .crm-meeting-confirm { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.crm-meeting .crm-meeting-button { padding: 0.875rem 1.75rem; font-weight: 700; font-size: 1rem; color: var(--white); background: var(--orange); border: 2px solid var(--orange); border-radius: 12px; }
+.crm-meeting .crm-meeting-button:hover:not(:disabled) { background: #d9561d; border-color: #d9561d; }
+.crm-meeting .crm-meeting-button.secondary { color: var(--dark); background: transparent; border-color: var(--gray-200); }
+.crm-meeting .crm-meeting-button.secondary:hover:not(:disabled) { background: transparent; border-color: var(--dark); }
+.crm-meeting-cancel .crm-form-actions { margin-top: 1rem; }
+@media (max-width: 480px) {
+  .crm-meeting-days { gap: 3px; }
+  .crm-meeting-weekday { font-size: .6875rem; }
+  .crm-meeting-date { font-size: 1rem; }
+  .crm-meeting-summary { grid-template-columns: 1fr; gap: 0; }
+  .crm-meeting-summary dd { margin-bottom: .75rem; }
+}
+/* The scheduler a month at a time (/embed/v1/meetings.js, on index.html and about.html): the name and the host's full
+   name with the choice of length beside them, then a white card with the month on the left and the chosen day's times
+   on the right, stacked when the scheduler is narrower than 680px (a window below about 720px, and the about page's
+   column beside the contact form). The rules above (the manage page's week) still style its arrows, times and form. */
+.crm-meeting-target:has(.crm-meeting-month) { max-width: 820px; container-type: inline-size; }
+.crm-meeting-month { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem;
+  padding: 1.5rem; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; }
+.crm-meeting-month-nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.crm-meeting-month-label { margin: 0; font-weight: 700; text-transform: capitalize; }
+.crm-meeting-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.crm-meeting-grid .crm-meeting-weekday { text-align: center; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-bottom: .375rem; }
+.crm-meeting-grid .crm-meeting-day { aspect-ratio: 1 / 1; padding: 0; justify-content: center; border-radius: 10px;
+  color: var(--orange); background: var(--orange-light); border-color: transparent; }
+.crm-meeting-grid .crm-meeting-date { font-size: 1rem; font-weight: 700; }
+.crm-meeting-grid .crm-meeting-day:hover:not(:disabled) { color: var(--orange); border-color: var(--orange); }
+.crm-meeting-grid .crm-meeting-day:disabled { color: var(--gray-400); background: transparent; border-color: transparent; text-decoration: none; }
+.crm-meeting-grid .crm-meeting-day:disabled .crm-meeting-date { font-weight: 400; }
+.crm-meeting-grid .crm-meeting-day[aria-pressed="true"], .crm-meeting-grid .crm-meeting-day[aria-pressed="true"]:hover { color: var(--white); background: var(--orange); border-color: var(--orange); }
+.crm-meeting-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--gray-400); }
+.crm-meeting-slots { border-left: 1px solid var(--gray-200); padding-left: 2rem; }
+.crm-meeting-slots-title { margin: .6rem 0 1.4rem; font-weight: 700; }
+.crm-meeting-slots .crm-meeting-times { grid-template-columns: 1fr 1fr; }
+.crm-meeting-zone { margin-top: .75rem; }
+/* the name and the host's full name, the length of the meeting a segmented switch beside both */
+.crm-meeting-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem 1rem; margin: 0 0 1rem; }
+.crm-meeting-head .crm-meeting-meta { grid-column: 1; margin: 0; font-size: 1.125rem; }
+.crm-meeting-head .crm-meeting-host { grid-column: 1; margin: 0; font-size: .9375rem; color: var(--gray-600); }
+.crm-meeting-head .crm-meeting-durations { grid-column: 2; grid-row: 1 / span 2; }
+.crm-meeting-durations { display: inline-flex; padding: 4px; background: var(--gray-100); border-radius: 10px; }
+.crm-meeting .crm-meeting-duration { padding: .45rem 1rem; font-size: .9375rem; font-weight: 600; color: var(--gray-600); background: transparent; border: 0; border-radius: 8px; }
+.crm-meeting .crm-meeting-duration:hover { color: var(--dark); }
+.crm-meeting .crm-meeting-duration[aria-pressed="true"] { color: var(--dark); background: var(--white); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+@container (max-width: 680px) {
+  .crm-meeting-month { grid-template-columns: 1fr; gap: 1.25rem; padding: 1rem; }
+  .crm-meeting-slots { border-left: 0; padding-left: 0; border-top: 1px solid var(--gray-200); padding-top: 1.25rem; }
+  .crm-meeting-slots-title { margin-top: 0; }
+  .crm-meeting-slots .crm-meeting-times { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+  .crm-meeting-head { grid-template-columns: 1fr; }
+  .crm-meeting-head .crm-meeting-durations { grid-column: 1; grid-row: auto; justify-self: start; }
 }
