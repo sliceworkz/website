@@ -1315,6 +1315,10 @@ footer ul li a:hover { color: var(--white); }
 .crm-meeting-chosen-title { margin: 0 0 .25rem; font-weight: 700; }
 .crm-meeting .crm-meeting-link { padding: .25rem 0; font-size: .9375rem; font-weight: 600; background: transparent; border: 0; color: var(--orange); text-decoration: underline; }
 .crm-meeting .crm-form textarea { height: 7rem; min-height: 6rem; }
+.crm-meeting .crm-meeting-data-privacy-title { margin: 1.5rem 0 .75rem; font-size: 1.25rem; font-weight: 600; }
+.crm-meeting-data-privacy-box { padding: 1.25rem; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--gray-50); }
+.crm-meeting .crm-meeting-data-privacy-box p { margin: 0 0 1rem; font-size: .9375rem; color: var(--gray-800); }
+.crm-meeting .crm-meeting-data-privacy-box p:last-child { margin-bottom: 0; }
 .crm-meeting-consent { font-size: .9375rem; }
 .crm-form .crm-meeting-consent input { display: inline-block; width: 1.05em; height: 1.05em; margin: 0 .4em 0 0; padding: 0; vertical-align: -.15em; accent-color: var(--orange); }
 .crm-meeting-done { padding: 1.5rem; border-radius: 16px; background: var(--green-light); }
