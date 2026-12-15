@@ -1247,15 +1247,13 @@ footer ul li a:hover { color: var(--white); }
   .model-flow > li[aria-hidden] { justify-content: center; }
 }
 
-/* ---- CONTACT FORM (CRM) ----
-   Rendered by the XTi CRM's /embed/v1/contact-form.js into .crm-form-target (#crm-contact-form on about.html);
-   the CRM brings no CSS. .crm-form.light: bordered inputs and an orange button, as .btn-primary. */
-.crm-form-target { max-width: 560px; }
+/* ---- MEETING SCHEDULER (CRM): its booking form ----
+   Rendered by the XTi CRM's /embed/v1/meetings.js and manage-booking.js, which bring no CSS. */
 .crm-form, .crm-form-success { font-size: 1rem; line-height: 1.5; color: var(--dark); }
 .crm-form-row { display: flex; gap: 0.75rem; }
 .crm-form-row .crm-form-field { flex: 1; min-width: 0; }
 .crm-form-field { margin-bottom: 1rem; }
-.crm-form input, .crm-form select, .crm-form textarea {
+.crm-form input, .crm-form textarea {
   display: block;
   width: 100%;
   margin: 0;
@@ -1267,17 +1265,10 @@ footer ul li a:hover { color: var(--white); }
   background: var(--white);
   transition: border-color 0.2s;
 }
-.crm-form input:hover, .crm-form select:hover, .crm-form textarea:hover { border-color: var(--gray-400); }
-.crm-form select {
-  padding-right: 2.25rem;
-  -webkit-appearance: none;
-  appearance: none;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M0 0h10L5 5z' fill='%231e1e1e'/%3E%3C/svg%3E") right 1rem center no-repeat;
-}
-.crm-form select:disabled { opacity: .6; }
+.crm-form input:hover, .crm-form textarea:hover { border-color: var(--gray-400); }
 .crm-form textarea { height: 9rem; min-height: 7rem; resize: vertical; }
 .crm-form ::placeholder { color: var(--gray-600); opacity: 1; }
-.crm-form input:focus-visible, .crm-form select:focus-visible, .crm-form textarea:focus-visible { outline: 3px solid var(--blue-light); border-color: var(--blue); }
+.crm-form input:focus-visible, .crm-form textarea:focus-visible { outline: 3px solid var(--blue-light); border-color: var(--blue); }
 .crm-form [aria-invalid="true"] { border-color: #DC2626; }
 .crm-form-error, .crm-form-status { margin: .25rem 0 0; font-size: .875rem; color: #B91C1C; }
 .crm-form-status { margin: 0 0 1rem; font-size: 1rem; }
@@ -1308,7 +1299,6 @@ footer ul li a:hover { color: var(--white); }
 .crm-form-success { padding: 1.5rem; border-radius: 16px; background: var(--green-light); font-weight: 600; }
 .crm-form-success:focus { outline: 0; }
 .crm-form-success p { margin: 0; color: var(--dark); }
-.crm-form-privacy { margin-top: 1rem; font-size: .875rem; }
 @media (max-width: 480px) {
   .crm-form-row { display: block; }
 }
@@ -1382,8 +1372,7 @@ footer ul li a:hover { color: var(--white); }
 }
 /* The scheduler a month at a time (/embed/v1/meetings.js, on index.html and about.html): the name and the host's full
    name with the choice of length beside them, then a white card with the month on the left and the chosen day's times
-   on the right, stacked when the scheduler is narrower than 680px (a window below about 720px, and the about page's
-   column beside the contact form). The rules above (the manage page's week) still style its arrows, times and form. */
+   on the right, stacked when the scheduler is narrower than 680px (a window below about 720px). The rules above (the manage page's week) still style its arrows, times and form. */
 .crm-meeting-target:has(.crm-meeting-month) { max-width: 820px; container-type: inline-size; }
 .crm-meeting-month { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem;
   padding: 1.5rem; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; }
