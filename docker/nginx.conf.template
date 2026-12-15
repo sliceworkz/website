@@ -1,0 +1,23 @@
+# The local preview (docker-compose.yml), serving the site as GitHub Pages does. nginx's image fills in ${CRM_URL} and
+# ${CRM_WEBSITE_ID} at start-up.
+server {
+    listen 80;
+    server_name localhost;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    sub_filter_once off;
+    sub_filter 'src="https://crm.invalid/embed/' 'src="${CRM_URL}/embed/';
+    sub_filter 'data-website-id="00000000-0000-0000-0000-000000000000"' 'data-website-id="${CRM_WEBSITE_ID}"';
+
+    # the repository's own files are not part of the site
+    location ~ /\. { return 404; }
+    location ~ ^/(docker/|docker-compose\.yml) { return 404; }
+
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+    add_header Cache-Control "no-store" always;
+}

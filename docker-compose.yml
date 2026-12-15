@@ -1,0 +1,18 @@
+# Local preview of the site on http://localhost:8766, with the booking form on your own CRM. Not used for hosting.
+#   cp .env.example .env       and fill in the id your CRM gave this website
+#   docker compose up -d       (after changing .env: docker compose up -d --force-recreate)
+# The pages hold placeholders for the CRM; nginx puts the values of .env in as it serves a page, the files stay as they are.
+services:
+  website:
+    image: nginx:1.27-alpine
+    container_name: sliceworkz-website
+    ports:
+      - "8766:80"
+    environment:
+      CRM_URL: ${CRM_URL:-https://crm.invalid}
+      CRM_WEBSITE_ID: ${CRM_WEBSITE_ID:-00000000-0000-0000-0000-000000000000}
+      NGINX_ENVSUBST_FILTER: ^CRM_
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    restart: unless-stopped
