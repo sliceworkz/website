@@ -1,0 +1,52 @@
+# Publishes the site on GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# The pages hold placeholders for the XTi CRM, https://crm.invalid and an all-zero website id; this puts the production
+# values in, from the repository variables CRM_URL and CRM_WEBSITE_ID (Settings > Secrets and variables > Actions >
+# Variables). After changing a variable: run this workflow by hand.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Put the production CRM in
+        env:
+          CRM_URL: ${{ vars.CRM_URL }}
+          CRM_WEBSITE_ID: ${{ vars.CRM_WEBSITE_ID }}
+        run: bash .github/set-crm.sh
+
+      # The repository's own files stay off the site.
+      - name: Collect the site's files
+        run: |
+          rsync -a ./ _site/ --exclude '/_site' --exclude '.git' --exclude '/.github' --exclude '.gitignore' \
+            --exclude '/docker' --exclude '/docker-compose.yml' --exclude '/.env*' --exclude '.DS_Store'
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
