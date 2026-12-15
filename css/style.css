@@ -1387,6 +1387,11 @@ footer ul li a:hover { color: var(--white); }
 .crm-meeting-zone-option.is-active { background: var(--orange-light); }
 .crm-meeting-zone-option[aria-selected="true"] { font-weight: 700; }
 .crm-meeting .crm-meeting-zone-none { margin: 0; padding: 0 1rem 1rem; font-size: .9375rem; color: var(--gray-600); }
+/* on the manage page: under the meeting, the list opening to the right */
+.crm-meeting-manage .crm-meeting-zones { margin: .75rem 0 0; }
+.crm-meeting-manage .crm-meeting-picker { margin-bottom: 1rem; }
+.crm-meeting-manage .crm-meeting-zone-button { width: auto; }
+.crm-meeting-manage .crm-meeting-zone-panel { right: auto; left: 0; width: 22rem; }
 .crm-meeting-zone { margin-top: .75rem; }
 /* the name and the host's full name, the length of the meeting a segmented switch beside both */
 .crm-meeting-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem 1rem; margin: 0 0 1rem; }
