@@ -1371,6 +1371,22 @@ footer ul li a:hover { color: var(--white); }
 .crm-meeting-slots { border-left: 1px solid var(--gray-200); padding-left: 2rem; }
 .crm-meeting-slots-title { margin: .6rem 0 1.4rem; font-weight: 700; }
 .crm-meeting-slots .crm-meeting-times { grid-template-columns: 1fr 1fr; }
+/* the time zone the times are shown in: a button under the chosen day, its searchable list over the times */
+.crm-meeting-zones { position: relative; margin: -.75rem 0 1rem; }
+.crm-meeting .crm-meeting-zone-button { width: 100%; padding: .25rem 1.25rem .25rem 0; font-size: .875rem; font-weight: 600; line-height: 1.4; text-align: left;
+  color: var(--orange); background: transparent; border: 0; position: relative; }
+.crm-meeting-zone-button::after { content: ""; position: absolute; right: .25rem; top: .7rem; border: .3rem solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.crm-meeting-zone-panel { position: absolute; z-index: 20; top: 100%; right: 0; width: max(100%, 20rem); max-width: calc(100vw - 2rem); margin-top: .25rem;
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); overflow: hidden; }
+.crm-meeting-zone-search { display: block; width: calc(100% - 1.5rem); margin: .75rem; padding: .6rem .75rem; font: inherit; font-size: 1rem; color: var(--dark);
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; box-sizing: border-box; }
+.crm-meeting-zone-search:focus { outline: 2px solid var(--orange); outline-offset: -1px; }
+.crm-meeting-zone-list { margin: 0; padding: 0 0 .5rem; list-style: none; max-height: 16rem; overflow-y: auto; }
+.crm-meeting-zone-option { margin: 0; padding: .55rem 1rem; font-size: .9375rem; line-height: 1.35; color: var(--dark); cursor: pointer; }
+.crm-meeting-zone-option:hover { background: var(--gray-50); }
+.crm-meeting-zone-option.is-active { background: var(--orange-light); }
+.crm-meeting-zone-option[aria-selected="true"] { font-weight: 700; }
+.crm-meeting .crm-meeting-zone-none { margin: 0; padding: 0 1rem 1rem; font-size: .9375rem; color: var(--gray-600); }
 .crm-meeting-zone { margin-top: .75rem; }
 /* the name and the host's full name, the length of the meeting a segmented switch beside both */
 .crm-meeting-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem 1rem; margin: 0 0 1rem; }
