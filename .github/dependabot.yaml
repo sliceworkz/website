@@ -1,0 +1,16 @@
+# Dependabot keeps the GitHub Actions the workflows use current. They are pinned by commit, with their version in a
+# comment, and Dependabot moves both, in one pull request a week; the build of that pull request runs them.
+# The site has no other dependencies to follow.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # A new version is proposed once it has been out for a day, as the nightly dependency pipeline waits too, so a
+    # broken or tampered release can be pulled before it reaches us. Security updates are not held back by it
+    cooldown:
+      default-days: 1
+    groups:
+      github-actions:
+        patterns: ["*"]
