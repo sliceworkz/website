@@ -1,5 +1,5 @@
-# Scans the site with the Software Factory's code scan (.github/CODE-SCANNING.md), on every push and pull request. It reports
-# and blocks nothing: annotations, the job summary, the code-scan-reports artifact, and GitHub code scanning alerts.
+# Scans the site with the Software Factory's code scan (.github/CODE-SCANNING.md), on every push and pull request. A finding of
+# severity error fails it. It reports in annotations, the job summary, the code-scan-reports artifact, and GitHub code scanning alerts.
 name: Code scan
 
 on:
@@ -24,4 +24,5 @@ jobs:
       # the Software Factory's code scan, copied here: a public repository cannot use the private one's action
       - uses: ./.github/actions/code-scan
         with:
+          fail-on: error
           upload-sarif: "true"
