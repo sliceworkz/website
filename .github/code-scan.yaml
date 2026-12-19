@@ -1,0 +1,7 @@
+# What the code scan of this repository runs (.github/CODE-SCANNING.md; the reference is docs/code-scanning.md in
+# sliceworkz/software-factory). Every rule left out says why; a finding judged harmless in one place is suppressed on
+# its line instead: nosemgrep: <rule id> -- <why>
+rulesets: [html, javascript, bash, generic/nginx, yaml/github-actions, secrets]
+paths:
+  # the copy of the code scan is the Software Factory's, scanned there
+  ignore: [".github/actions/code-scan/**"]
