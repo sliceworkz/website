@@ -1,7 +1,7 @@
 # Code scanning
 
 Every push and pull request is scanned with Semgrep CE by the code scan of the Sliceworkz Software Factory, in the
-`code-scan` job of `.github/workflows/code-scan.yml`. It reports and blocks nothing yet: annotations on the findings' lines, the job summary,
+`code-scan` job of `.github/workflows/code-scan.yml`. A finding of severity error fails the job; warnings and info are only reported. It reports in annotations on the findings' lines, the job summary,
 the `code-scan-reports` artifact, and alerts under *Security → Code scanning*, where GitHub opens and closes them as
 findings come and go. On a pull request only what the pull request adds is reported. **The reference, with how to
 configure it and deal with a finding: `docs/code-scanning.md` in `sliceworkz/software-factory`.**
