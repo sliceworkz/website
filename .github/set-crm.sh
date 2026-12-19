@@ -32,4 +32,5 @@ done
 if grep -nF -e "$url_placeholder" -e "$id_placeholder" "${pages[@]}"; then
   echo "::error::A CRM placeholder is left on the pages above."; exit 1
 fi
+# nosemgrep: useless-cat -- one count over every page together, where grep -c would count per page
 echo "CRM $CRM_URL, website $CRM_WEBSITE_ID: $(cat "${pages[@]}" | grep -cF "src=\"$CRM_URL/embed/") script(s)"
